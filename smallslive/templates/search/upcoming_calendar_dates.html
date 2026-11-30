@@ -9,7 +9,7 @@
             {% for venue, events in day.day_events.items %}
                 <div class="venue-group" style="margin-top: 40px;">
                     <div class="{{ venue|lower }}-color text2">
-                        {{ venue }}
+                        {{ venue }}{% if venue == 'Jazzcultural' %} (349 W. 46th St){% elif venue == 'Smalls' %} (183 W. 10th St){% elif venue == 'Mezzrow' %} (163 W. 10th St){% endif %}
                     </div>
                     {% for event in events %}
                         <div class="flex-column day-event">
