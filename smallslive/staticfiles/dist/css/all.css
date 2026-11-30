@@ -25100,10 +25100,9 @@ label[for="photo-clear_id"] {
     background-size: calc(520px + 3.5vw) 5px; }
     .section-title.calendar.upcoming-shows {
       background-size: calc(520px + 3.5vw) 5px;
-      width: 40%; }
-      @media (max-width: 1360px) {
-        .section-title.calendar.upcoming-shows {
-          width: 50%; } }
+      width: auto; }
+      .section-title.calendar.upcoming-shows > .title1 {
+        white-space: normal; }
       @media (max-width: 1023px) {
         .section-title.calendar.upcoming-shows {
           width: 80%; } }

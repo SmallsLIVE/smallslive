@@ -22,9 +22,11 @@
     {% endif %}
   {% endcomment %}
 
-  <div class="event-stripe">
-    {% include 'events/today_and_tomorrow.html' with custom_venue_style=True calendar_page=True%}
-  </div>
+  {% comment %}
+    <div class="event-stripe">
+      {% include 'events/today_and_tomorrow.html' with custom_venue_style=True calendar_page=True%}
+    </div>
+  {% endcomment %}
   {% include 'events/upcoming_calendar.html' with upcoming=True show_extend_date=True show_event_venue=False hide_play=True day_list=day_list new_date=new_date %}
 
 

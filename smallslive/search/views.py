@@ -441,8 +441,11 @@ class UpcomingSearchView(SearchMixin):
                     venues_dict[venue_name] = []
                 venues_dict[venue_name].append(event)
 
-            # Sort venues alphabetically
-            day_itinerary['day_events'] = dict(sorted(venues_dict.items()))
+            venue_order = ['Jazzcultural', 'Smalls', 'Mezzrow']
+            day_itinerary['day_events'] = dict(sorted(
+                venues_dict.items(),
+                key=lambda item: venue_order.index(item[0]) if item[0] in venue_order else len(venue_order)
+            ))
 
             context['day_list'].append(day_itinerary)
 
