@@ -5,10 +5,9 @@
   <div class="flex-row items-center content-space-between">
     <div class="flex-row items-center new-header-img-wrapper">
       <div class="new-header-img">
-        <img src="{% static 'jazz-club-black.png' %}" alt="Jazz Club">
-      </div>
-      <div class="new-header-img">
-        <img src="{% static 'Mezzrow-logo-transparent.png' %}" alt="Smalls and Mezzrow">
+        <a href="{% url 'home' %}">
+          <img src="{% static 'jazz-club-black.png' %}" alt="Jazz Club">
+        </a>
       </div>
       <div class="new-header-img">
         <a href="https://jazzcultural.com" target="_blank" class="jazz_new_logo">
@@ -16,11 +15,14 @@
           <img src="{% static 'Jazzcultural.jpeg' %}" alt="Jazzcultural">
          </a>
       </div>
+      <div class="new-header-img">
+        <img src="{% static 'Mezzrow-logo-transparent.png' %}" alt="Smalls and Mezzrow">
+      </div>
     </div>
 
     <div class="button-row">
-      {% include 'partials/header_button.html' with button_url='home' button_text='Tickets' %}
-      {% include 'partials/header_button.html' with button_url='tickets' button_text='Info' %}
+      {# {% include 'partials/header_button.html' with button_url='home' button_text='Tickets' %} #}
+      {# {% include 'partials/header_button.html' with button_url='tickets' button_text='Info' %} #}
       {% include 'partials/header_button.html' with button_url='archive' button_text='Archive' %}
       {% comment %}
         {# {% include 'partials/header_button.html' with button_url='new_archive' button_text='Archive / Foundation' %} #}
@@ -37,15 +39,15 @@
           </p>
         </a>
       {% endcomment %}
-      {% include 'partials/header_button.html' with button_url='livestream' button_text='Livestream' %}
+      {# {% include 'partials/header_button.html' with button_url='livestream' button_text='Livestream' %} #}
       {% include 'partials/header_button.html' with button_url='contact' button_text='Contact' %}
-      {% include 'partials/header_button.html' with button_url='about' button_text='About' %}
+      {# {% include 'partials/header_button.html' with button_url='about' button_text='About' %} #}
+       {% include 'partials/header_button.html' with button_url='newsletter' button_text='Newsletter' %}
       <a href="https://jazzcultural.com" target="_blank">
         <p class="no-border">
           Jazzcultural
         </p>
       </a>
-       {% include 'partials/header_button.html' with button_url='newsletter' button_text='Newsletter' %}
     </div>
 
     <div class="user-menu white-border-select no-arrow">
@@ -86,15 +88,17 @@
   <div class="mobile-logo-container">
     <div class="flex-row items-center new-header-img-wrapper">
       <div class="new-header-img">
-        <img src="{% static 'jazz-club-black.png' %}" alt="Jazz Club">
-      </div>
-      <div class="new-header-img">
-        <img src="{% static 'Mezzrow-logo-transparent.png' %}" alt="Smalls and Mezzrow">
+        <a href="{% url 'home' %}">
+          <img src="{% static 'jazz-club-black.png' %}" alt="Jazz Club">
+        </a>
       </div>
       <div class="new-header-img">
         <a href="https://jazzcultural.com" target="_blank" class="jazz_new_logo">
           <img src="{% static 'Jazzcultural.jpeg' %}" alt="Jazzcultural">
          </a>
+      </div>
+      <div class="new-header-img">
+        <img src="{% static 'Mezzrow-logo-transparent.png' %}" alt="Smalls and Mezzrow">
       </div>
     </div>
   </div>
@@ -168,21 +172,23 @@
     <div class="side-bar-header flex-row">
       <div class="flex-row items-center new-header-img-wrapper">
         <div class="new-header-img">
-          <img src="{% static 'jazz-club-black.png' %}" alt="Jazz Club">
-        </div>
-        <div class="new-header-img">
-          <img src="{% static 'Mezzrow-logo-transparent.png' %}" alt="Smalls and Mezzrow">
+          <a href="{% url 'home' %}">
+            <img src="{% static 'jazz-club-black.png' %}" alt="Jazz Club">
+          </a>
         </div>
           <div class="new-header-img">
         <a href="https://jazzcultural.com" target="_blank" class="jazz_new_logo">
           <img src="{% static 'Jazzcultural.jpeg' %}" alt="Jazzcultural">
          </a>
       </div>
+        <div class="new-header-img">
+          <img src="{% static 'Mezzrow-logo-transparent.png' %}" alt="Smalls and Mezzrow">
+        </div>
       </div>
     </div>
     <div class="flex-column text2">
-      {% include 'partials/header_button.html' with button_url='home' button_text='Tickets' %}
-      {% include 'partials/header_button.html' with button_url='tickets' button_text='Info' %}
+      {# {% include 'partials/header_button.html' with button_url='home' button_text='Tickets' %} #}
+      {# {% include 'partials/header_button.html' with button_url='tickets' button_text='Info' %} #}
       {% include 'partials/header_button.html' with button_url='archive' button_text='Archive' %}
       {# {% include 'partials/header_button.html' with button_url='foundation' button_text='Archive / Foundation' %} #}
       {% comment %}
@@ -193,15 +199,15 @@
         </a>
       {% endcomment %}
       {# {% include 'partials/header_button.html' with button_url='foundation' button_text='Foundation' %} #}
-      {% include 'partials/header_button.html' with button_url='livestream' button_text='Livestream' %}
+      {# {% include 'partials/header_button.html' with button_url='livestream' button_text='Livestream' %} #}
       {% include 'partials/header_button.html' with button_url='contact' button_text='Contact' %}
-      {% include 'partials/header_button.html' with button_url='about' button_text='About' %}
+      {# {% include 'partials/header_button.html' with button_url='about' button_text='About' %} #}
+      {% include 'partials/header_button.html' with button_url='newsletter' button_text='Newsletter' %}
       <a href="https://jazzcultural.com" target="_blank">
         <p class="no-border">
           Jazzcultural
         </p>
       </a>
-      {% include 'partials/header_button.html' with button_url='newsletter' button_text='Newsletter' %}
       {% comment %}
         <a href="https://smallslive.store" target="_blank">
           <p class="no-border">
