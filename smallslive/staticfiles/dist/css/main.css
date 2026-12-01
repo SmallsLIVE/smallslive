@@ -7434,6 +7434,8 @@ header.container {
       @media (min-width: 400px) and (max-width: 960px) {
         .mobile-header .mobile-logo-container .new-header-img-wrapper {
           width: 350px; } }
+      .mobile-header .mobile-logo-container .new-header-img-wrapper .new-header-img a {
+        pointer-events: auto; }
     .mobile-header .mobile-logo-container .smalls-logo {
       pointer-events: all;
       margin: 12px 0; }

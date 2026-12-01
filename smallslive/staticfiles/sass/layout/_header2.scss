@@ -110,6 +110,10 @@
         @media(min-width: 400px ) and (max-width: 960px) {
           width: 350px;
         }
+
+        .new-header-img a {
+          pointer-events: auto;
+        }
     }
 
     .smalls-logo {
