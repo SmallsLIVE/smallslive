@@ -6,14 +6,28 @@
          data-toggle-tab="{% if archived %}archived{% else %}upcoming{% endif %}-shows"
          data-toggle-tab-group="search-results"{% if placeholder %} style="display:none;"{% endif %}>
   <div class="title-and-filters-container">
-         
+
+    <div class="upcoming-shows-heading">
     <div class="section-title home calendar upcoming-shows" style="margin-top: 30px;">
       <div id="upcoming-shows" class="title1" data-last-event-date="{{ last_event.date }}">
-        Upcoming Shows at Jazzcultural, Smalls &amp; Mezzrow <span class="accent-color">\</span>
-        <span id="upcoming-shows-date-from">{{ first_event.date|date:"b j" }}</span><span style="margin-left: 5px">-</span>
-        <span id="upcoming-shows-date-to">{{ last_event.date|date:"b j" }}</span>
+        {% if request.resolver_match.url_name == 'schedule' %}
+          Upcoming Shows at <span id="upcoming-shows-venues">Jazzcultural, Smalls and Mezzrow</span>
+          {% comment %}
+            <span class="accent-color">\</span>
+            <span id="upcoming-shows-date-from">{{ first_event.date|date:"b j" }}</span><span style="margin-left: 5px">-</span>
+            <span id="upcoming-shows-date-to">{{ last_event.date|date:"b j" }}</span>
+          {% endcomment %}
+        {% else %}
+          Upcoming Shows at Jazzcultural, Smalls &amp; Mezzrow <span class="accent-color">\</span>
+          <span id="upcoming-shows-date-from">{{ first_event.date|date:"b j" }}</span><span style="margin-left: 5px">-</span>
+          <span id="upcoming-shows-date-to">{{ last_event.date|date:"b j" }}</span>
+        {% endif %}
       </div>
 
+    </div>
+    {% if request.resolver_match.url_name == 'schedule' %}
+      <div class="text2 upcoming-shows-subtitle">Click on an event to purchase tickets</div>
+    {% endif %}
     </div>
     <div class="calendar-filters desktop">
       <div class="white-border-select club-filter-select">

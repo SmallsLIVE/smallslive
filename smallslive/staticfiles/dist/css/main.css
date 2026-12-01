@@ -16522,13 +16522,25 @@ label[for="photo-clear_id"] {
     padding-bottom: 8px;
     line-height: 16px; } }
 
+.upcoming-shows-subtitle {
+  padding-left: 3.5vw;
+  margin-bottom: 20px;
+  text-transform: uppercase; }
+
 .title-and-filters-container {
   display: flex;
   flex-direction: row; }
   @media (max-width: 1023px) {
     .title-and-filters-container {
       flex-direction: column;
-      align-items: flex-start; } }
+      align-items: flex-start; }
+      .title-and-filters-container .upcoming-shows-heading {
+        width: 100%; }
+      .title-and-filters-container .calendar-filters.desktop {
+        margin-left: 3.5vw;
+        padding-left: 0; }
+      .title-and-filters-container .datepicker-btn.white-border-button {
+        margin-left: 0; } }
 
 .share-social {
   padding: 0 10px 30px;
