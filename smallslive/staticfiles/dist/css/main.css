@@ -16532,6 +16532,12 @@ label[for="photo-clear_id"] {
 .title-and-filters-container {
   display: flex;
   flex-direction: row; }
+  @media (min-width: 1024px) {
+    .title-and-filters-container .upcoming-shows-heading {
+      flex: 0 1 calc(985px + 3.5vw);
+      min-width: 0; }
+      .title-and-filters-container .upcoming-shows-heading--calendar {
+        flex-basis: calc(790px + 3.5vw); } }
   @media (max-width: 1023px) {
     .title-and-filters-container {
       flex-direction: column;
