@@ -529,11 +529,42 @@
   }
 }
 
+.upcoming-shows-subtitle {
+  padding-left: $content-left-padding;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
 .title-and-filters-container {
   display: flex;
   flex-direction: row;
+
+  @media (min-width: $screen-lg-min) {
+    .upcoming-shows-heading {
+      flex: 0 1 calc(985px + #{$content-left-padding});
+      min-width: 0;
+
+      &--calendar {
+        flex-basis: calc(790px + #{$content-left-padding});
+      }
+    }
+  }
+
   @media (max-width: $screen-md-max) {
     flex-direction: column;
     align-items: flex-start;
+
+    .upcoming-shows-heading {
+      width: 100%;
+    }
+
+    .calendar-filters.desktop {
+      margin-left: $content-left-padding;
+      padding-left: 0;
+    }
+
+    .datepicker-btn.white-border-button {
+      margin-left: 0;
+    }
   }
 }

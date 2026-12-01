@@ -16224,6 +16224,8 @@ header.container {
       @media (min-width: 400px) and (max-width: 960px) {
         .mobile-header .mobile-logo-container .new-header-img-wrapper {
           width: 350px; } }
+      .mobile-header .mobile-logo-container .new-header-img-wrapper .new-header-img a {
+        pointer-events: auto; }
     .mobile-header .mobile-logo-container .smalls-logo {
       pointer-events: all;
       margin: 12px 0; }
@@ -25312,13 +25314,31 @@ label[for="photo-clear_id"] {
     padding-bottom: 8px;
     line-height: 16px; } }
 
+.upcoming-shows-subtitle {
+  padding-left: 3.5vw;
+  margin-bottom: 20px;
+  text-transform: uppercase; }
+
 .title-and-filters-container {
   display: flex;
   flex-direction: row; }
+  @media (min-width: 1024px) {
+    .title-and-filters-container .upcoming-shows-heading {
+      flex: 0 1 calc(985px + 3.5vw);
+      min-width: 0; }
+      .title-and-filters-container .upcoming-shows-heading--calendar {
+        flex-basis: calc(790px + 3.5vw); } }
   @media (max-width: 1023px) {
     .title-and-filters-container {
       flex-direction: column;
-      align-items: flex-start; } }
+      align-items: flex-start; }
+      .title-and-filters-container .upcoming-shows-heading {
+        width: 100%; }
+      .title-and-filters-container .calendar-filters.desktop {
+        margin-left: 3.5vw;
+        padding-left: 0; }
+      .title-and-filters-container .datepicker-btn.white-border-button {
+        margin-left: 0; } }
 
 .share-social {
   padding: 0 10px 30px;

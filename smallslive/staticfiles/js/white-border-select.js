@@ -6,6 +6,7 @@ function replaceWhiteSelects(divElement) {
   for (i = 0; i < x.length; i++) {
     var currentSelect = x[i];
     selElmnt = currentSelect.getElementsByTagName("select")[0];
+    if (!selElmnt) continue;
     //if(!selElmnt){
     //  selElmnt = $('#white-select-fix')[0];
     //}
