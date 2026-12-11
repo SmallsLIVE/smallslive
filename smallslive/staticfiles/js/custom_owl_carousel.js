@@ -1,13 +1,17 @@
 $(document).ready(function () {
 
+  $('.upcoming-carousel').each(function () {
+
+  var $carousel = $(this);
+  var $prev = $carousel.closest('main').find('.today-left');
+  var $next = $carousel.closest('main').find('.today-right');
+
   function getInitParams() {
-    var $prev = $('div.today-left.prev');
-    var $next = $('div.today-right.next');
     var margin = 20;
     var controlButtonWidth = ($prev[0] && $prev[0].clientWidth) ||
                              ($next[0] && $next[0].clientWidth);
     // variable declared in script section of template
-    var startPosition = $('.tonight-events article.item.past').length;
+    var startPosition = $carousel.find('article.item.past').length;
 
     return {
       items: 3,
@@ -38,11 +42,11 @@ $(document).ready(function () {
     };
   }
 
-  var owl = $('.upcoming-carousel').owlCarousel(getInitParams());
+  var owl = $carousel.owlCarousel(getInitParams());
 
   function onResized(event) {
     owl.trigger('destroy.owl.carousel');
-    owl = $('.upcoming-carousel').owlCarousel(getInitParams());
+    owl = $carousel.owlCarousel(getInitParams());
   }
 
   function onChanged(event) {
@@ -66,15 +70,15 @@ $(document).ready(function () {
     var size = event.page.size;
 
     if (item == 0) {
-      $('.today-left').hide();
+      $prev.hide();
     } else {
-      $('.today-left').show();
+      $prev.show();
     }
 
     if (items - item > size) {
-      $('.today-right').show();
+      $next.show();
     } else {
-      $('.today-right').hide();
+      $next.hide();
     }
 
     if (!(typeof owl == "undefined")) {
@@ -89,11 +93,13 @@ $(document).ready(function () {
     }
   }
 
-  $('.today-right').click(function() {
+  $next.click(function() {
     owl.trigger('next.owl.carousel');
   })
 
-  $('.today-left').click(function() {
+  $prev.click(function() {
     owl.trigger('prev.owl.carousel', [300]);
   })
+
+  });
 });

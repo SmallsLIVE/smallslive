@@ -228,7 +228,9 @@
 
   function toggleSideBar() {
     $side_navigation.toggleClass('side-bar-hidden');
+    $('body').toggleClass('side-bar-open', !$side_navigation.hasClass('side-bar-hidden'));
 
+    {% comment %}
     if (!$side_navigation.hasClass('side-bar-hidden')) {
       $('.today-left').hide();
       $('.today-right').hide();
@@ -236,6 +238,7 @@
       $('.today-left').show();
       $('.today-right').show();
     }
+    {% endcomment %}
   }
 
   function toggleAdmin(){

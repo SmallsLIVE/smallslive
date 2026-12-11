@@ -13,12 +13,33 @@
     </div>
 
     <div class="title1 home date">  {% if calendar_page %} {% get_today_and_tomorrow_dates '%a' %}  {% else %} {% now 'D b d' %} {% endif %} 
-       <span class="text-center event-info-text">Click on an event to purchase tickets</span>
+       {% if not by_venue %}<span class="text-center event-info-text">Click on an event to purchase tickets</span>{% endif %}
     </div>
     {% if not calendar_page %}
       <a href='/events/calendar/' class="white-border-button">Full calendar</a>
     {% endif %}
   </div>
+  {% if by_venue %}
+    <div class="venue-carousel-hint text2">Click on an event to purchase tickets - please be sure of the address of the venue you are attending</div>
+    {% for venue_name, venue_events in events_today_by_venue %}
+      <div class="venue-carousel-title text2">
+        {% if venue_name == 'Jazzcultural' %}Jazzcultural (349 West 46th St - Midtown){% elif venue_name == 'Smalls' %}Smalls Jazz Club (183 West 10th St - Downtown){% elif venue_name == 'Mezzrow' %}Mezzrow (163 West 10th St - Downtown){% endif %}
+      </div>
+      {% if venue_events %}
+        <main style="position: relative;">
+          <div class="slick-slide-btn prev today-and-tomorrow-arrow today-left">
+            <b class="indicator-icon icon-left-caret"></b>
+          </div>
+          <div class="slick-slide-btn next today-and-tomorrow-arrow today-right">
+            <b class="indicator-icon icon-right-caret"></b>
+          </div>
+          {% include 'events/tonight_events_home.html' with events=venue_events show_date=True hide_event_date=True show_event_venue=True custom_venue_style=custom_venue_style %}
+        </main>
+      {% else %}
+        <div class="venue-carousel-empty text2">No shows today</div>
+      {% endif %}
+    {% endfor %}
+  {% else %}
   <main style="position: relative;">
     <div class="slick-slide-btn prev today-and-tomorrow-arrow today-left">
       <b class="indicator-icon icon-left-caret"></b>
@@ -33,4 +54,5 @@
       {% include 'events/tonight_events_home.html' with events=events_today show_date=False hide_event_date=True show_event_venue=True custom_venue_style=custom_venue_style %}
     {% endif %}
   </main>
+  {% endif %}
 </section>
