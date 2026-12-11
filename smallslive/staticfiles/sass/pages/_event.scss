@@ -1158,6 +1158,35 @@ a {
   .event-info-text {
     padding-left: 212px;
   }
+
+  .venue-carousel-hint {
+    padding: 0 $content-left-padding;
+    text-transform: uppercase;
+  }
+
+  .venue-carousel-title {
+    padding-left: $content-left-padding;
+    margin: 20px 0 10px;
+    text-transform: uppercase;
+  }
+
+  .venue-carousel-empty {
+    padding-left: $content-left-padding;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 767px) {
+    .venue-carousel-hint,
+    .venue-carousel-title,
+    .venue-carousel-empty {
+      font-size: 14px;
+    }
+  }
+}
+
+.side-bar-open .today-and-tomorrow-arrow {
+  visibility: hidden;
 }
 
 @media (max-width: 1190px) {

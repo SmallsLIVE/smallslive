@@ -9649,6 +9649,29 @@ a.artist-link:hover {
 .top-event-slider .event-info-text {
   padding-left: 212px; }
 
+.top-event-slider .venue-carousel-hint {
+  padding: 0 3.5vw;
+  text-transform: uppercase; }
+
+.top-event-slider .venue-carousel-title {
+  padding-left: 3.5vw;
+  margin: 20px 0 10px;
+  text-transform: uppercase; }
+
+.top-event-slider .venue-carousel-empty {
+  padding-left: 3.5vw;
+  margin-bottom: 10px;
+  text-transform: uppercase; }
+
+@media (max-width: 767px) {
+  .top-event-slider .venue-carousel-hint,
+  .top-event-slider .venue-carousel-title,
+  .top-event-slider .venue-carousel-empty {
+    font-size: 14px; } }
+
+.side-bar-open .today-and-tomorrow-arrow {
+  visibility: hidden; }
+
 @media (max-width: 1190px) {
   .event-video-info .title-ticket-container {
     flex-direction: column-reverse; }

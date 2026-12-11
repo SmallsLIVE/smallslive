@@ -21,9 +21,9 @@
     </div>
 
     <div class="button-row">
-      {# {% include 'partials/header_button.html' with button_url='home' button_text='Tickets' %} #}
+      {% include 'partials/header_button.html' with button_url='home' button_text='Home' %}
       {# {% include 'partials/header_button.html' with button_url='tickets' button_text='Info' %} #}
-      {% include 'partials/header_button.html' with button_url='schedule' button_text='Calendar' %}
+      {% include 'partials/header_button.html' with button_url='schedule' button_text='Upcoming' %}
       {% include 'partials/header_button.html' with button_url='archive' button_text='Archive' %}
       {% comment %}
         {# {% include 'partials/header_button.html' with button_url='new_archive' button_text='Archive / Foundation' %} #}
@@ -188,9 +188,9 @@
       </div>
     </div>
     <div class="flex-column text2">
-      {# {% include 'partials/header_button.html' with button_url='home' button_text='Tickets' %} #}
+      {% include 'partials/header_button.html' with button_url='home' button_text='Home' %}
       {# {% include 'partials/header_button.html' with button_url='tickets' button_text='Info' %} #}
-      {% include 'partials/header_button.html' with button_url='schedule' button_text='Calendar' %}
+      {% include 'partials/header_button.html' with button_url='schedule' button_text='Upcoming' %}
       {% include 'partials/header_button.html' with button_url='archive' button_text='Archive' %}
       {# {% include 'partials/header_button.html' with button_url='foundation' button_text='Archive / Foundation' %} #}
       {% comment %}
@@ -228,7 +228,9 @@
 
   function toggleSideBar() {
     $side_navigation.toggleClass('side-bar-hidden');
+    $('body').toggleClass('side-bar-open', !$side_navigation.hasClass('side-bar-hidden'));
 
+    {% comment %}
     if (!$side_navigation.hasClass('side-bar-hidden')) {
       $('.today-left').hide();
       $('.today-right').hide();
@@ -236,6 +238,7 @@
       $('.today-left').show();
       $('.today-right').show();
     }
+    {% endcomment %}
   }
 
   function toggleAdmin(){

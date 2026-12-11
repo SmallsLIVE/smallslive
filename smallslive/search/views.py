@@ -471,6 +471,10 @@ class UpcomingSearchView(SearchMixin):
         tomorrow_qs = sort_day_qs(events_today_and_tomorrow_qs.filter(start__date=tomorrow))
 
         context['events_today'] = today_qs + tomorrow_qs
+        context['events_today_by_venue'] = [
+            (venue_name, [e for e in context['events_today'] if e.venue and e.venue.name == venue_name])
+            for venue_name in ['Jazzcultural', 'Smalls', 'Mezzrow']
+        ]
 
         return context
 
