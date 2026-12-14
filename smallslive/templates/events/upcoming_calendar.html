@@ -35,7 +35,8 @@
     <div class="calendar-filters desktop">
       <div class="white-border-select club-filter-select">
         <select id="calendar-club-filter">
-          <option value="all">All</option>
+          {# <option value="all">All</option> #}
+          <option value="all">All Venues</option>
           {% for venue in venues %}
             <option value="{{venue.pk}}">{{venue.name}}</option>
           {% endfor %}
