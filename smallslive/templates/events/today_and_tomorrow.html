@@ -2,7 +2,7 @@
 {% load common_tags %}
 {% load i18n %}
 
-<section class="event-stripe {% if calendar_page %}calendar {% else %}home {% endif %}live top-event-slider">
+<section class="event-stripe {% if calendar_page %}calendar {% else %}home {% endif %}live top-event-slider{% if by_venue %} venue-carousels{% endif %}">
   {% if not by_venue %}
   <div class="section-title clubs {% if calendar_page %}calendar {% else %}home {% endif %}flex-row">
     <div class="title1">

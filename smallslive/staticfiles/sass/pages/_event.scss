@@ -1185,6 +1185,14 @@ a {
   }
 }
 
+.top-event-slider.venue-carousels main {
+  zoom: 0.75;
+
+  @media (max-width: 650px) {
+    zoom: 0.6;
+  }
+}
+
 .side-bar-open .today-and-tomorrow-arrow {
   visibility: hidden;
 }
