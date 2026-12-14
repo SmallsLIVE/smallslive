@@ -6,10 +6,19 @@
 
     .new-header-img-wrapper {
         gap: 15px;
-        max-width: 650px;
+        // max-width: 650px;
+        max-width: 430px;
 
         .new-header-img {
             flex: 1;
+
+            &:nth-child(2) {
+                flex: 1.35;
+            }
+        }
+
+        .jazz_new_logo img {
+            max-width: 100%;
         }
     }
 
@@ -49,7 +58,8 @@
     .new-header {
 
         .new-header-img-wrapper {
-            max-width: 450px;
+            // max-width: 450px;
+            max-width: 300px;
         }
 
         .button-row {
@@ -65,7 +75,8 @@
     .new-header {
 
         .new-header-img-wrapper {
-            max-width: 450px;
+            // max-width: 450px;
+            max-width: 300px;
         }
 
         .button-row {
@@ -89,7 +100,8 @@
     .new-header {
 
         .new-header-img-wrapper {
-            max-width: 400px;
+            // max-width: 400px;
+            max-width: 265px;
         }
 
         .button-row {
@@ -107,7 +119,8 @@
     .new-header {
 
         .new-header-img-wrapper {
-            max-width: 340px;
+            // max-width: 340px;
+            max-width: 225px;
         }
 
         .button-row {

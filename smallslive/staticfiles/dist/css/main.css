@@ -13993,9 +13993,13 @@ label[for="photo-clear_id"] {
 
 .new-header .new-header-img-wrapper {
   gap: 15px;
-  max-width: 650px; }
+  max-width: 430px; }
   .new-header .new-header-img-wrapper .new-header-img {
     flex: 1; }
+    .new-header .new-header-img-wrapper .new-header-img:nth-child(2) {
+      flex: 1.35; }
+  .new-header .new-header-img-wrapper .jazz_new_logo img {
+    max-width: 100%; }
 
 .new-header .button-row {
   flex-wrap: nowrap; }
@@ -14019,13 +14023,13 @@ label[for="photo-clear_id"] {
 
 @media (max-width: 1599px) {
   .new-header .new-header-img-wrapper {
-    max-width: 450px; }
+    max-width: 300px; }
   .new-header .button-row p {
     padding: 0 12px; } }
 
 @media (max-width: 1399px) {
   .new-header .new-header-img-wrapper {
-    max-width: 450px; }
+    max-width: 300px; }
   .new-header .button-row p {
     padding: 0 8px; }
   .new-header .user-menu .select-selected {
@@ -14033,14 +14037,14 @@ label[for="photo-clear_id"] {
 
 @media (max-width: 1199px) {
   .new-header .new-header-img-wrapper {
-    max-width: 400px; }
+    max-width: 265px; }
   .new-header .button-row p {
     font-size: 9px;
     padding: 0 5px; } }
 
 @media (max-width: 1050px) {
   .new-header .new-header-img-wrapper {
-    max-width: 340px; }
+    max-width: 225px; }
   .new-header .button-row p {
     font-size: 8px;
     padding: 0 4px; } }
