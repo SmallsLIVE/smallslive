@@ -27,7 +27,9 @@
       {% include 'events/today_and_tomorrow.html' with custom_venue_style=True calendar_page=True by_venue=True %}
     </div>
   {% endif %}
+  {% if request.resolver_match.url_name == 'schedule' %}
   {% include 'events/upcoming_calendar.html' with upcoming=True show_extend_date=True show_event_venue=False hide_play=True day_list=day_list new_date=new_date %}
+  {% endif %}
 
 
 </main>
