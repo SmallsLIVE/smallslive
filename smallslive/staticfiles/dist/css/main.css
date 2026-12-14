@@ -16570,7 +16570,7 @@ label[for="photo-clear_id"] {
       flex: 0 1 calc(985px + 3.5vw);
       min-width: 0; }
       .title-and-filters-container .upcoming-shows-heading--calendar {
-        flex-basis: calc(790px + 3.5vw); } }
+        flex-basis: auto; } }
   @media (max-width: 1023px) {
     .title-and-filters-container {
       flex-direction: column;
