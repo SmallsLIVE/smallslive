@@ -11091,6 +11091,21 @@ a.artist-link:hover {
       .upcoming-schedule > .white-border-button {
         width: 100%;
         margin-right: 5%; } }
+  .upcoming-schedule .day-list .venue-group__label {
+    white-space: nowrap;
+    font-size: 0.85vw; }
+    @media (max-width: 1200px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 1.1vw; } }
+    @media (max-width: 960px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 1.5vw; } }
+    @media (max-width: 680px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 2.4vw; } }
+    @media (max-width: 480px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 4.5vw; } }
   .upcoming-schedule .day-list .day-event {
     margin-top: 20px; }
     .upcoming-schedule .day-list .day-event a:hover {
