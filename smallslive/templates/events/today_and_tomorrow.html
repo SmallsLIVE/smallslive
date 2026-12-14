@@ -2,7 +2,8 @@
 {% load common_tags %}
 {% load i18n %}
 
-<section class="event-stripe {% if calendar_page %}calendar {% else %}home {% endif %}live top-event-slider">
+<section class="event-stripe {% if calendar_page %}calendar {% else %}home {% endif %}live top-event-slider{% if by_venue %} venue-carousels{% endif %}">
+  {% if not by_venue %}
   <div class="section-title clubs {% if calendar_page %}calendar {% else %}home {% endif %}flex-row">
     <div class="title1">
       {% if calendar_page %}
@@ -19,8 +20,12 @@
       <a href='/events/calendar/' class="white-border-button">Full calendar</a>
     {% endif %}
   </div>
+  {% endif %}
   {% if by_venue %}
-    <div class="venue-carousel-hint text2">Click on an event to purchase tickets - please be sure of the address of the venue you are attending</div>
+    {% comment %}
+      <div class="venue-carousel-hint text2">Click on an event to purchase tickets - please be sure of the address of the venue you are attending</div>
+    {% endcomment %}
+    <div class="venue-carousel-hint text2">Click on an event to purchase tickets - please be sure of the address</div>
     {% for venue_name, venue_events in events_today_by_venue %}
       <div class="venue-carousel-title text2">
         {% if venue_name == 'Jazzcultural' %}Jazzcultural (349 West 46th St - Midtown){% elif venue_name == 'Smalls' %}Smalls Jazz Club (183 West 10th St - Downtown){% elif venue_name == 'Mezzrow' %}Mezzrow (163 West 10th St - Downtown){% endif %}

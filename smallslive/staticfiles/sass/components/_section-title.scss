@@ -545,7 +545,8 @@
       min-width: 0;
 
       &--calendar {
-        flex-basis: calc(790px + #{$content-left-padding});
+        // flex-basis: calc(790px + #{$content-left-padding});
+        flex-basis: auto;
       }
     }
   }

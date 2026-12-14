@@ -7,6 +7,7 @@ $(document).ready(function () {
   var $next = $carousel.closest('main').find('.today-right');
 
   function getInitParams() {
+    var zoom = parseFloat($carousel.closest('main').css('zoom')) || 1;
     var margin = 20;
     var controlButtonWidth = ($prev[0] && $prev[0].clientWidth) ||
                              ($next[0] && $next[0].clientWidth);
@@ -15,26 +16,33 @@ $(document).ready(function () {
 
     return {
       items: 3,
-      stagePadding: controlButtonWidth + margin,
+      // stagePadding: controlButtonWidth + margin,
+      stagePadding: (controlButtonWidth + margin) / zoom,
       margin: margin,
       startPosition: startPosition,
-      slideBy: 3,
+      // slideBy: 3,
+      slideBy: 4,
       dots: false,
       loop: false,
       rewind: false,
       responsive:{
         0:{
-          items: 1,
+          // items: 1,
+          items: 1 / zoom,
           dots: false,
           margin:2,
-          stagePadding: controlButtonWidth,
+          // stagePadding: controlButtonWidth,
+          stagePadding: controlButtonWidth / zoom,
         },
         651:{
-          items: 2,
-          stagePadding: controlButtonWidth,
+          // items: 2,
+          items: 3,
+          // stagePadding: controlButtonWidth,
+          stagePadding: controlButtonWidth / zoom,
         },
         961:{
-          items: 3
+          // items: 3
+          items: 4
         }
       },
       onChanged: onChanged,
