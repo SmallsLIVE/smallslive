@@ -50,11 +50,90 @@ $(document).ready(function () {
     };
   }
 
-  var owl = $carousel.owlCarousel(getInitParams());
+  var phone = window.matchMedia('(max-width: 650px)');
+  var owl;
+
+  function setup() {
+    if (phone.matches) {
+      owl = undefined;
+      $carousel.addClass('native-scroll');
+      var $shows = $carousel.find('article.item');
+      var start = $shows.eq(Math.min($shows.filter('.past').length, $shows.length - 1))[0];
+      if (start) {
+        $carousel[0].scrollLeft = start.offsetLeft - parseFloat($carousel.css('padding-left'));
+      }
+    } else {
+      $carousel.removeClass('native-scroll');
+      owl = $carousel.owlCarousel(getInitParams());
+    }
+  }
+
+  // var owl = $carousel.owlCarousel(getInitParams());
+  setup();
+
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var pull = null;
+
+  $carousel.on('touchstart', function (e) {
+    if (isIOS || !$carousel.hasClass('native-scroll')) {
+      return;
+    }
+    var touch = e.originalEvent.touches[0];
+    pull = { x: touch.clientX, y: touch.clientY, offset: 0, horizontal: null };
+    $carousel.css('transition', 'none');
+  });
+
+  $carousel.on('touchmove', function (e) {
+    if (!pull) {
+      return;
+    }
+    var touch = e.originalEvent.touches[0];
+    var dx = touch.clientX - pull.x;
+    var dy = touch.clientY - pull.y;
+    pull.x = touch.clientX;
+    pull.y = touch.clientY;
+    if (pull.horizontal === null) {
+      pull.horizontal = Math.abs(dx) > Math.abs(dy);
+    }
+    if (!pull.horizontal) {
+      return;
+    }
+    var el = $carousel[0];
+    var atStart = el.scrollLeft <= 0;
+    var atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 1;
+    if (pull.offset || (atStart && dx > 0) || (atEnd && dx < 0)) {
+      var next = pull.offset + dx / 3;
+      pull.offset = (pull.offset > 0 && next < 0) || (pull.offset < 0 && next > 0) ? 0 : next;
+      var zoom = parseFloat($carousel.closest('main').css('zoom')) || 1;
+      $carousel.css('transform', pull.offset ? 'translateX(' + pull.offset / zoom + 'px)' : '');
+      if (pull.offset) {
+        e.preventDefault();
+      }
+    }
+  });
+
+  $carousel.on('touchend touchcancel', function () {
+    if (!pull) {
+      return;
+    }
+    if (pull.offset) {
+      $carousel.css({ transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: '' });
+    }
+    pull = null;
+  });
+
+  phone.addListener(function () {
+    if (owl) {
+      owl.trigger('destroy.owl.carousel');
+    }
+    setup();
+  });
 
   function onResized(event) {
     owl.trigger('destroy.owl.carousel');
-    owl = $carousel.owlCarousel(getInitParams());
+    // owl = $carousel.owlCarousel(getInitParams());
+    setup();
   }
 
   function onChanged(event) {
@@ -102,11 +181,15 @@ $(document).ready(function () {
   }
 
   $next.click(function() {
-    owl.trigger('next.owl.carousel');
+    if (owl) {
+      owl.trigger('next.owl.carousel');
+    }
   })
 
   $prev.click(function() {
-    owl.trigger('prev.owl.carousel', [300]);
+    if (owl) {
+      owl.trigger('prev.owl.carousel', [300]);
+    }
   })
 
   });
