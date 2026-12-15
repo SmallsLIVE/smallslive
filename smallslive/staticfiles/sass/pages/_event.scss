@@ -1193,6 +1193,29 @@ a {
 
   @media (max-width: 650px) {
     zoom: 0.6;
+
+    .upcoming-carousel.native-scroll {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-left: calc(#{$content-left-padding} / 0.6);
+      scroll-padding-left: calc(#{$content-left-padding} / 0.6);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      > article.item {
+        flex: 0 0 calc(100vw - 40px);
+        margin-right: 2px;
+        scroll-snap-align: start;
+      }
+
+      > .placeholder {
+        display: none;
+      }
+    }
   }
 }
 

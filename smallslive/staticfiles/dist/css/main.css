@@ -9674,7 +9674,23 @@ a.artist-link:hover {
   zoom: 0.75; }
   @media (max-width: 650px) {
     .top-event-slider.venue-carousels main {
-      zoom: 0.6; } }
+      zoom: 0.6; }
+      .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll {
+        display: flex;
+        overflow-x: auto;
+        -ms-scroll-snap-type: x mandatory;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-left: calc(3.5vw / 0.6);
+        scroll-padding-left: calc(3.5vw / 0.6); }
+        .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll::-webkit-scrollbar {
+          display: none; }
+        .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll > article.item {
+          flex: 0 0 calc(100vw - 40px);
+          margin-right: 2px;
+          scroll-snap-align: start; }
+        .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll > .placeholder {
+          display: none; } }
 
 .side-bar-open .today-and-tomorrow-arrow {
   visibility: hidden; }
