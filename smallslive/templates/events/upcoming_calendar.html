@@ -11,7 +11,10 @@
     <div class="section-title home calendar upcoming-shows" style="margin-top: 30px;">
       <div id="upcoming-shows" class="title1" data-last-event-date="{{ last_event.date }}">
         {% if request.resolver_match.url_name == 'schedule' %}
-          Upcoming Shows at <span id="upcoming-shows-venues" data-all="Jazzcultural, Smalls and Mezzrow">Jazzcultural, Smalls and Mezzrow</span>
+          {% comment %}
+            Upcoming Shows at <span id="upcoming-shows-venues" data-all="Jazzcultural, Smalls and Mezzrow">Jazzcultural, Smalls and Mezzrow</span>
+          {% endcomment %}
+          Upcoming Shows
           {% comment %}
             <span class="accent-color">\</span>
             <span id="upcoming-shows-date-from">{{ first_event.date|date:"b j" }}</span><span style="margin-left: 5px">-</span>
@@ -32,7 +35,8 @@
     <div class="calendar-filters desktop">
       <div class="white-border-select club-filter-select">
         <select id="calendar-club-filter">
-          <option value="all">All</option>
+          {# <option value="all">All</option> #}
+          <option value="all">All Venues</option>
           {% for venue in venues %}
             <option value="{{venue.pk}}">{{venue.name}}</option>
           {% endfor %}
@@ -280,7 +284,7 @@
     $('.page_number').val(1);
     $("#load-more-calendar").data("venue", $(this).find("option:selected").val());
     venue = $(this).find("option:selected").val();
-    $("#upcoming-shows-venues").text(venue === "all" ? $("#upcoming-shows-venues").data("all") : $(this).find("option:selected").text());
+    /* $("#upcoming-shows-venues").text(venue === "all" ? $("#upcoming-shows-venues").data("all") : $(this).find("option:selected").text()); */
     nextDate = startDate;
     /*getCalendarAjax(12, true); */
     loadMore(1, nextDate);

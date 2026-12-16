@@ -78,10 +78,12 @@
         <div class="live-now text2{% if not event.is_live %} hidden{% endif %}">Live now</div>
         <div class="event-overlay upcoming">
           <div class="nested-row">
-            <p class="event-title-ajax event-info-title">{{ event.title }}</p>
+            {# <p class="event-title-ajax event-info-title">{{ event.title }}</p> #}
+            <div class="{{ event.get_venue_name|lower}}-color event-venue title5">Live at {{ event.get_venue_name }}</div>
             {% include 'events/_venue_logo.html' %}
           </div>
-          <div class="{{ event.get_venue_name|lower}}-color event-venue title5">Live at {{ event.get_venue_name }}</div>
+          {# <div class="{{ event.get_venue_name|lower}}-color event-venue title5">Live at {{ event.get_venue_name }}</div> #}
+          <p class="event-title-ajax event-info-title">{{ event.title }}</p>
           <div class="event-date title5">{{ event.get_date|date:'D M d' }}</div>
           {% if event.sets.count > 1 %}
           <div class="event-sets title5">Sets at {{ event.get_set_hours_display}}</div>

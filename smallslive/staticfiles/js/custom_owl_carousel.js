@@ -1,36 +1,48 @@
 $(document).ready(function () {
 
+  $('.upcoming-carousel').each(function () {
+
+  var $carousel = $(this);
+  var $prev = $carousel.closest('main').find('.today-left');
+  var $next = $carousel.closest('main').find('.today-right');
+
   function getInitParams() {
-    var $prev = $('div.today-left.prev');
-    var $next = $('div.today-right.next');
+    var zoom = parseFloat($carousel.closest('main').css('zoom')) || 1;
     var margin = 20;
     var controlButtonWidth = ($prev[0] && $prev[0].clientWidth) ||
                              ($next[0] && $next[0].clientWidth);
     // variable declared in script section of template
-    var startPosition = $('.tonight-events article.item.past').length;
+    var startPosition = $carousel.find('article.item.past').length;
 
     return {
       items: 3,
-      stagePadding: controlButtonWidth + margin,
+      // stagePadding: controlButtonWidth + margin,
+      stagePadding: (controlButtonWidth + margin) / zoom,
       margin: margin,
       startPosition: startPosition,
-      slideBy: 3,
+      // slideBy: 3,
+      slideBy: 4,
       dots: false,
       loop: false,
       rewind: false,
       responsive:{
         0:{
-          items: 1,
+          // items: 1,
+          items: 1 / zoom,
           dots: false,
           margin:2,
-          stagePadding: controlButtonWidth,
+          // stagePadding: controlButtonWidth,
+          stagePadding: controlButtonWidth / zoom,
         },
         651:{
-          items: 2,
-          stagePadding: controlButtonWidth,
+          // items: 2,
+          items: 3,
+          // stagePadding: controlButtonWidth,
+          stagePadding: controlButtonWidth / zoom,
         },
         961:{
-          items: 3
+          // items: 3
+          items: 4
         }
       },
       onChanged: onChanged,
@@ -38,11 +50,90 @@ $(document).ready(function () {
     };
   }
 
-  var owl = $('.upcoming-carousel').owlCarousel(getInitParams());
+  var phone = window.matchMedia('(max-width: 650px)');
+  var owl;
+
+  function setup() {
+    if (phone.matches) {
+      owl = undefined;
+      $carousel.addClass('native-scroll');
+      var $shows = $carousel.find('article.item');
+      var start = $shows.eq(Math.min($shows.filter('.past').length, $shows.length - 1))[0];
+      if (start) {
+        $carousel[0].scrollLeft = start.offsetLeft - parseFloat($carousel.css('padding-left'));
+      }
+    } else {
+      $carousel.removeClass('native-scroll');
+      owl = $carousel.owlCarousel(getInitParams());
+    }
+  }
+
+  // var owl = $carousel.owlCarousel(getInitParams());
+  setup();
+
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var pull = null;
+
+  $carousel.on('touchstart', function (e) {
+    if (isIOS || !$carousel.hasClass('native-scroll')) {
+      return;
+    }
+    var touch = e.originalEvent.touches[0];
+    pull = { x: touch.clientX, y: touch.clientY, offset: 0, horizontal: null };
+    $carousel.css('transition', 'none');
+  });
+
+  $carousel.on('touchmove', function (e) {
+    if (!pull) {
+      return;
+    }
+    var touch = e.originalEvent.touches[0];
+    var dx = touch.clientX - pull.x;
+    var dy = touch.clientY - pull.y;
+    pull.x = touch.clientX;
+    pull.y = touch.clientY;
+    if (pull.horizontal === null) {
+      pull.horizontal = Math.abs(dx) > Math.abs(dy);
+    }
+    if (!pull.horizontal) {
+      return;
+    }
+    var el = $carousel[0];
+    var atStart = el.scrollLeft <= 0;
+    var atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 1;
+    if (pull.offset || (atStart && dx > 0) || (atEnd && dx < 0)) {
+      var next = pull.offset + dx / 3;
+      pull.offset = (pull.offset > 0 && next < 0) || (pull.offset < 0 && next > 0) ? 0 : next;
+      var zoom = parseFloat($carousel.closest('main').css('zoom')) || 1;
+      $carousel.css('transform', pull.offset ? 'translateX(' + pull.offset / zoom + 'px)' : '');
+      if (pull.offset) {
+        e.preventDefault();
+      }
+    }
+  });
+
+  $carousel.on('touchend touchcancel', function () {
+    if (!pull) {
+      return;
+    }
+    if (pull.offset) {
+      $carousel.css({ transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)', transform: '' });
+    }
+    pull = null;
+  });
+
+  phone.addListener(function () {
+    if (owl) {
+      owl.trigger('destroy.owl.carousel');
+    }
+    setup();
+  });
 
   function onResized(event) {
     owl.trigger('destroy.owl.carousel');
-    owl = $('.upcoming-carousel').owlCarousel(getInitParams());
+    // owl = $carousel.owlCarousel(getInitParams());
+    setup();
   }
 
   function onChanged(event) {
@@ -66,15 +157,15 @@ $(document).ready(function () {
     var size = event.page.size;
 
     if (item == 0) {
-      $('.today-left').hide();
+      $prev.hide();
     } else {
-      $('.today-left').show();
+      $prev.show();
     }
 
     if (items - item > size) {
-      $('.today-right').show();
+      $next.show();
     } else {
-      $('.today-right').hide();
+      $next.hide();
     }
 
     if (!(typeof owl == "undefined")) {
@@ -89,11 +180,17 @@ $(document).ready(function () {
     }
   }
 
-  $('.today-right').click(function() {
-    owl.trigger('next.owl.carousel');
+  $next.click(function() {
+    if (owl) {
+      owl.trigger('next.owl.carousel');
+    }
   })
 
-  $('.today-left').click(function() {
-    owl.trigger('prev.owl.carousel', [300]);
+  $prev.click(function() {
+    if (owl) {
+      owl.trigger('prev.owl.carousel', [300]);
+    }
   })
+
+  });
 });

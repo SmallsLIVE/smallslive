@@ -1830,6 +1830,24 @@ body.headers-1 {
   }
 
   .day-list {
+    .venue-group__label {
+      white-space: nowrap;
+      font-size: 0.85vw;
+
+      @media (max-width: 1200px) {
+        font-size: 1.1vw;
+      }
+      @media (max-width: $screen-sm-max) {
+        font-size: 1.5vw;
+      }
+      @media (max-width: 680px) {
+        font-size: 2.4vw;
+      }
+      @media (max-width: 480px) {
+        font-size: 4.5vw;
+      }
+    }
+
     .day-event {
       margin-top: 20px;
 

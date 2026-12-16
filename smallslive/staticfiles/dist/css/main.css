@@ -9212,12 +9212,12 @@ div.event-strip {
     margin-bottom: 35px; }
   .player-info .event-info-title {
     position: relative;
-    top: 15px;
+    top: 0;
     max-height: 97px;
     line-height: 2.6vw;
     font-size: 2.5vw;
     color: white;
-    margin-bottom: 0;
+    margin: 0.5vw 0;
     width: 80%;
     font-weight: 400;
     font-family: "Oswald", sans-serif;
@@ -9228,7 +9228,8 @@ div.event-strip {
     @media (max-width: 767px) {
       .player-info .event-info-title {
         font-size: 5.5vw;
-        line-height: 6.8vw; } }
+        line-height: 6.8vw;
+        margin-bottom: 2.5vw; } }
   .player-info .event-venue {
     font-size: 2vw;
     font-weight: 200;
@@ -9648,6 +9649,51 @@ a.artist-link:hover {
 
 .top-event-slider .event-info-text {
   padding-left: 212px; }
+
+.top-event-slider .venue-carousel-hint {
+  padding: 0 3.5vw;
+  text-transform: uppercase; }
+
+.top-event-slider .venue-carousel-title {
+  padding-left: 3.5vw;
+  margin: 20px 0 10px;
+  text-transform: uppercase; }
+
+.top-event-slider .venue-carousel-empty {
+  padding-left: 3.5vw;
+  margin-bottom: 10px;
+  text-transform: uppercase; }
+
+@media (max-width: 767px) {
+  .top-event-slider .venue-carousel-hint,
+  .top-event-slider .venue-carousel-title,
+  .top-event-slider .venue-carousel-empty {
+    font-size: 14px; } }
+
+.top-event-slider.venue-carousels main {
+  zoom: 0.75; }
+  @media (max-width: 650px) {
+    .top-event-slider.venue-carousels main {
+      zoom: 0.6; }
+      .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll {
+        display: flex;
+        overflow-x: auto;
+        -ms-scroll-snap-type: x mandatory;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-left: calc(3.5vw / 0.6);
+        scroll-padding-left: calc(3.5vw / 0.6); }
+        .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll::-webkit-scrollbar {
+          display: none; }
+        .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll > article.item {
+          flex: 0 0 calc(100vw - 40px);
+          margin-right: 2px;
+          scroll-snap-align: start; }
+        .top-event-slider.venue-carousels main .upcoming-carousel.native-scroll > .placeholder {
+          display: none; } }
+
+.side-bar-open .today-and-tomorrow-arrow {
+  visibility: hidden; }
 
 @media (max-width: 1190px) {
   .event-video-info .title-ticket-container {
@@ -11062,6 +11108,21 @@ a.artist-link:hover {
       .upcoming-schedule > .white-border-button {
         width: 100%;
         margin-right: 5%; } }
+  .upcoming-schedule .day-list .venue-group__label {
+    white-space: nowrap;
+    font-size: 0.85vw; }
+    @media (max-width: 1200px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 1.1vw; } }
+    @media (max-width: 960px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 1.5vw; } }
+    @media (max-width: 680px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 2.4vw; } }
+    @media (max-width: 480px) {
+      .upcoming-schedule .day-list .venue-group__label {
+        font-size: 4.5vw; } }
   .upcoming-schedule .day-list .day-event {
     margin-top: 20px; }
     .upcoming-schedule .day-list .day-event a:hover {
@@ -13970,9 +14031,13 @@ label[for="photo-clear_id"] {
 
 .new-header .new-header-img-wrapper {
   gap: 15px;
-  max-width: 650px; }
+  max-width: 430px; }
   .new-header .new-header-img-wrapper .new-header-img {
     flex: 1; }
+    .new-header .new-header-img-wrapper .new-header-img:nth-child(2) {
+      flex: 1.35; }
+  .new-header .new-header-img-wrapper .jazz_new_logo img {
+    max-width: 100%; }
 
 .new-header .button-row {
   flex-wrap: nowrap; }
@@ -13996,13 +14061,13 @@ label[for="photo-clear_id"] {
 
 @media (max-width: 1599px) {
   .new-header .new-header-img-wrapper {
-    max-width: 450px; }
+    max-width: 300px; }
   .new-header .button-row p {
     padding: 0 12px; } }
 
 @media (max-width: 1399px) {
   .new-header .new-header-img-wrapper {
-    max-width: 450px; }
+    max-width: 300px; }
   .new-header .button-row p {
     padding: 0 8px; }
   .new-header .user-menu .select-selected {
@@ -14010,14 +14075,14 @@ label[for="photo-clear_id"] {
 
 @media (max-width: 1199px) {
   .new-header .new-header-img-wrapper {
-    max-width: 400px; }
+    max-width: 265px; }
   .new-header .button-row p {
     font-size: 9px;
     padding: 0 5px; } }
 
 @media (max-width: 1050px) {
   .new-header .new-header-img-wrapper {
-    max-width: 340px; }
+    max-width: 225px; }
   .new-header .button-row p {
     font-size: 8px;
     padding: 0 4px; } }
@@ -16537,7 +16602,7 @@ label[for="photo-clear_id"] {
       flex: 0 1 calc(985px + 3.5vw);
       min-width: 0; }
       .title-and-filters-container .upcoming-shows-heading--calendar {
-        flex-basis: calc(790px + 3.5vw); } }
+        flex-basis: auto; } }
   @media (max-width: 1023px) {
     .title-and-filters-container {
       flex-direction: column;
@@ -27167,7 +27232,7 @@ form .back-to-payment-btn {
     align-items: flex-start;
     padding-left: 20px; }
   .white-border-select.club-filter-select {
-    width: 120px; }
+    width: 150px; }
   @media (min-width: 768px) {
     .white-border-select.leader-filter-select {
       min-width: 180px; } }
