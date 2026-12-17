@@ -25,7 +25,10 @@
     {% comment %}
       <div class="venue-carousel-hint text2">Click on an event to purchase tickets - please be sure of the address of the venue you are attending</div>
     {% endcomment %}
-    <div class="venue-carousel-hint text2">Click on an event to purchase tickets - please be sure of the address</div>
+    {% comment %}
+      <div class="venue-carousel-hint text2">Click on an event to purchase tickets - please be sure of the address</div>
+    {% endcomment %}
+    <div class="venue-carousel-hint text2">Click<span class="hidden-xs"> on an event</span> to purchase tickets<span class="hidden-xs"> - please be sure of the address</span></div>
     {% for venue_name, venue_events in events_today_by_venue %}
       <div class="venue-carousel-title text2">
         {% if venue_name == 'Jazzcultural' %}Jazzcultural (349 West 46th St - Midtown){% elif venue_name == 'Smalls' %}Smalls Jazz Club (183 West 10th St - Downtown){% elif venue_name == 'Mezzrow' %}Mezzrow (163 West 10th St - Downtown){% endif %}
